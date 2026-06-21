@@ -1,0 +1,155 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@import url('https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,300&display=swap');
+
+@layer base {
+  :root {
+    --background: 220 20% 97%;
+    --foreground: 224 28% 8%;
+    --card: 0 0% 100%;
+    --card-foreground: 224 28% 8%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 224 28% 8%;
+    --primary: 234 89% 58%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 220 18% 94%;
+    --secondary-foreground: 224 28% 18%;
+    --muted: 220 16% 92%;
+    --muted-foreground: 220 10% 46%;
+    --accent: 234 89% 96%;
+    --accent-foreground: 234 89% 38%;
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 220 16% 88%;
+    --input: 220 16% 88%;
+    --ring: 234 89% 58%;
+    --radius: 0.75rem;
+    --font-display: 'Syne', sans-serif;
+    --font-sans: 'DM Sans', sans-serif;
+
+    /* Custom brand colors */
+    --brand-blue: #4B5FFA;
+    --brand-blue-light: #EEF0FF;
+    --brand-green: #22C55E;
+    --brand-green-light: #DCFCE7;
+    --brand-amber: #F59E0B;
+    --brand-amber-light: #FEF3C7;
+    --brand-red: #EF4444;
+    --brand-red-light: #FEE2E2;
+    --sidebar-width: 260px;
+  }
+
+  * { @apply border-border; }
+
+  body {
+    @apply bg-background text-foreground;
+    font-family: var(--font-sans);
+    font-feature-settings: 'ss01', 'ss02';
+    -webkit-font-smoothing: antialiased;
+  }
+
+  h1, h2, h3, h4 {
+    font-family: var(--font-display);
+    letter-spacing: -0.02em;
+  }
+}
+
+@layer components {
+  .sidebar {
+    width: var(--sidebar-width);
+    @apply fixed left-0 top-0 h-full bg-foreground text-background flex flex-col z-40;
+  }
+
+  .main-content {
+    margin-left: var(--sidebar-width);
+    @apply min-h-screen bg-background;
+  }
+
+  .stat-card {
+    @apply bg-white rounded-2xl p-6 border border-border/60 shadow-sm hover:shadow-md transition-shadow;
+  }
+
+  .data-table {
+    @apply w-full text-sm;
+  }
+
+  .data-table thead tr {
+    @apply border-b border-border bg-muted/40;
+  }
+
+  .data-table thead th {
+    @apply px-4 py-3 text-left text-xs font-semibold text-muted-foreground uppercase tracking-wider;
+  }
+
+  .data-table tbody tr {
+    @apply border-b border-border/50 hover:bg-muted/30 transition-colors;
+  }
+
+  .data-table tbody td {
+    @apply px-4 py-3.5 text-sm;
+  }
+
+  .status-badge {
+    @apply inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-medium;
+  }
+
+  .btn-primary {
+    @apply inline-flex items-center gap-2 px-4 py-2.5 bg-primary text-primary-foreground rounded-xl text-sm font-semibold hover:opacity-90 active:scale-95 transition-all;
+  }
+
+  .btn-secondary {
+    @apply inline-flex items-center gap-2 px-4 py-2.5 bg-secondary text-secondary-foreground rounded-xl text-sm font-semibold hover:bg-muted transition-all;
+  }
+
+  .btn-ghost {
+    @apply inline-flex items-center gap-2 px-4 py-2.5 text-muted-foreground rounded-xl text-sm font-medium hover:bg-muted hover:text-foreground transition-all;
+  }
+
+  .input-field {
+    @apply w-full px-3.5 py-2.5 bg-white border border-border rounded-xl text-sm placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-primary/20 focus:border-primary transition-all;
+  }
+
+  .page-header {
+    @apply flex items-center justify-between mb-8;
+  }
+
+  .page-title {
+    @apply text-2xl font-bold text-foreground;
+    font-family: var(--font-display);
+  }
+
+  .card {
+    @apply bg-white rounded-2xl border border-border/60 shadow-sm;
+  }
+
+  .animate-in {
+    animation: fade-in 0.3s ease-out;
+  }
+
+  /* Scrollbar styling */
+  ::-webkit-scrollbar { width: 6px; height: 6px; }
+  ::-webkit-scrollbar-track { @apply bg-transparent; }
+  ::-webkit-scrollbar-thumb { @apply bg-border rounded-full; }
+  ::-webkit-scrollbar-thumb:hover { @apply bg-muted-foreground/30; }
+}
+
+@keyframes fade-in {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes slide-up {
+  from { opacity: 0; transform: translateY(16px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.animate-slide-up {
+  animation: slide-up 0.4s ease-out forwards;
+}
+
+.stagger-1 { animation-delay: 0.05s; opacity: 0; }
+.stagger-2 { animation-delay: 0.1s; opacity: 0; }
+.stagger-3 { animation-delay: 0.15s; opacity: 0; }
+.stagger-4 { animation-delay: 0.2s; opacity: 0; }
